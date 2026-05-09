@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emma's Reise ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-photo-frame">
+        <img src="images/hero.jpg" alt="Emma" onerror="this.style.display='none'; this.parentElement.classList.add('empty')" />
+        <span class="hero-placeholder">📷</span>
+      </div>
+      <h1 class="hero-name">Emma</h1>
+      <p class="hero-sub">Ihre Geschichte · Ihre Momente · Ihr Leben</p>
+      <div class="hero-date">geboren am <strong>— · — · —</strong></div>
+    </div>
+    <div class="hero-scroll-hint">↓</div>
+  </header>
+
+  <!-- TIMELINE -->
+  <main class="timeline-wrap">
+    <div class="timeline-line"></div>
+    <div class="timeline" id="timeline">
+
+      <!-- ── MILESTONE TEMPLATE – kopiere diesen Block für neue Einträge ── -->
+
+      <article class="milestone" data-side="left">
+        <div class="milestone-dot">
+          <span class="milestone-icon">🌸</span>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-photo-wrap">
+            <img src="images/geburt.jpg" alt="Geburt" onerror="this.parentElement.classList.add('photo-empty')" />
+            <div class="photo-placeholder"><span>📷</span><small>Foto hinzufügen</small></div>
+          </div>
+          <div class="milestone-body">
+            <span class="milestone-age">Tag 1</span>
+            <h2 class="milestone-title">Willkommen auf der Welt</h2>
+            <p class="milestone-date">— · — · 2024</p>
+            <p class="milestone-text">
+              Der schönste Tag. Du bist angekommen – und hast alles verändert.
+              Gewicht: — kg · Größe: — cm
+            </p>
+            <div class="milestone-tags">
+              <span class="tag">Geburt</span>
+              <span class="tag">Tag 1</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="milestone" data-side="right">
+        <div class="milestone-dot">
+          <span class="milestone-icon">😊</span>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-photo-wrap">
+            <img src="images/laecheln.jpg" alt="Erstes Lächeln" onerror="this.parentElement.classList.add('photo-empty')" />
+            <div class="photo-placeholder"><span>📷</span><small>Foto hinzufügen</small></div>
+          </div>
+          <div class="milestone-body">
+            <span class="milestone-age">Woche 6</span>
+            <h2 class="milestone-title">Erstes Lächeln</h2>
+            <p class="milestone-date">— · — · 2024</p>
+            <p class="milestone-text">
+              Dieses kleine Lächeln hat unser Herz zum Schmelzen gebracht.
+              Du hast uns damit vollständig in deinen Bann gezogen.
+            </p>
+            <div class="milestone-tags">
+              <span class="tag">Meilenstein</span>
+              <span class="tag">Emotionen</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="milestone" data-side="left">
+        <div class="milestone-dot">
+          <span class="milestone-icon">🌙</span>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-photo-wrap">
+            <img src="images/erster-monat.jpg" alt="1 Monat" onerror="this.parentElement.classList.add('photo-empty')" />
+            <div class="photo-placeholder"><span>📷</span><small>Foto hinzufügen</small></div>
+          </div>
+          <div class="milestone-body">
+            <span class="milestone-age">1 Monat</span>
+            <h2 class="milestone-title">Ein Monat voll Wunder</h2>
+            <p class="milestone-date">— · — · 2024</p>
+            <p class="milestone-text">
+              Ein Monat voller kleiner Entdeckungen. Du erkennst bereits
+              Gesichter und lauschst aufmerksam unseren Stimmen.
+            </p>
+            <div class="milestone-tags">
+              <span class="tag">1 Monat</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="milestone" data-side="right">
+        <div class="milestone-dot">
+          <span class="milestone-icon">🌿</span>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-photo-wrap">
+            <img src="images/3-monate.jpg" alt="3 Monate" onerror="this.parentElement.classList.add('photo-empty')" />
+            <div class="photo-placeholder"><span>📷</span><small>Foto hinzufügen</small></div>
+          </div>
+          <div class="milestone-body">
+            <span class="milestone-age">3 Monate</span>
+            <h2 class="milestone-title">Kopf hoch!</h2>
+            <p class="milestone-date">— · — · 2024</p>
+            <p class="milestone-text">
+              Du hebst deinen Kopf beim Bauchlage und schaust neugierig
+              in die Welt. So stark und so mutig.
+            </p>
+            <div class="milestone-tags">
+              <span class="tag">3 Monate</span>
+              <span class="tag">Motorik</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="milestone" data-side="left">
+        <div class="milestone-dot">
+          <span class="milestone-icon">🌊</span>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-photo-wrap">
+            <img src="images/6-monate.jpg" alt="6 Monate" onerror="this.parentElement.classList.add('photo-empty')" />
+            <div class="photo-placeholder"><span>📷</span><small>Foto hinzufügen</small></div>
+          </div>
+          <div class="milestone-body">
+            <span class="milestone-age">6 Monate</span>
+            <h2 class="milestone-title">Ich sitze!</h2>
+            <p class="milestone-date">— · — · 2024</p>
+            <p class="milestone-text">
+              Halbes Jahr! Du sitzt jetzt alleine und entdeckst alles
+              von einem ganz neuen Blickwinkel aus.
+            </p>
+            <div class="milestone-tags">
+              <span class="tag">6 Monate</span>
+              <span class="tag">Entwicklung</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="milestone" data-side="right">
+        <div class="milestone-dot">
+          <span class="milestone-icon">🐾</span>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-photo-wrap">
+            <img src="images/krabbeln.jpg" alt="Krabbeln" onerror="this.parentElement.classList.add('photo-empty')" />
+            <div class="photo-placeholder"><span>📷</span><small>Foto hinzufügen</small></div>
+          </div>
+          <div class="milestone-body">
+            <span class="milestone-age">8–9 Monate</span>
+            <h2 class="milestone-title">Auf Entdeckungsreise</h2>
+            <p class="milestone-date">— · — · 2024</p>
+            <p class="milestone-text">
+              Krabbeln! Ab jetzt gibt es kein Halten mehr.
+              Die Welt gehört dir – und du erkundest sie mit Begeisterung.
+            </p>
+            <div class="milestone-tags">
+              <span class="tag">Krabbeln</span>
+              <span class="tag">Mobilität</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="milestone" data-side="left">
+        <div class="milestone-dot">
+          <span class="milestone-icon">💬</span>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-photo-wrap">
+            <img src="images/erste-worte.jpg" alt="Erste Worte" onerror="this.parentElement.classList.add('photo-empty')" />
+            <div class="photo-placeholder"><span>📷</span><small>Foto hinzufügen</small></div>
+          </div>
+          <div class="milestone-body">
+            <span class="milestone-age">~10 Monate</span>
+            <h2 class="milestone-title">Erste Worte</h2>
+            <p class="milestone-date">— · — · 2024</p>
+            <p class="milestone-text">
+              „Mama" – oder war es „Papa"? Egal – es war das schönste
+              Geräusch der Welt. Deine erste Stimme.
+            </p>
+            <div class="milestone-tags">
+              <span class="tag">Sprache</span>
+              <span class="tag">Meilenstein</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ───── 1. GEBURTSTAG – HIGHLIGHT ───── -->
+      <article class="milestone milestone-birthday" data-side="right">
+        <div class="milestone-dot birthday-dot">
+          <span class="milestone-icon">🎂</span>
+        </div>
+        <div class="milestone-card card-birthday">
+          <div class="birthday-banner">🎉 1. Geburtstag 🎉</div>
+          <div class="milestone-photo-wrap">
+            <img src="images/geburtstag-1.jpg" alt="1. Geburtstag" onerror="this.parentElement.classList.add('photo-empty')" />
+            <div class="photo-placeholder"><span>📷</span><small>Foto hinzufügen</small></div>
+          </div>
+          <div class="milestone-body">
+            <span class="milestone-age">1 Jahr</span>
+            <h2 class="milestone-title">Happy Birthday, Emma!</h2>
+            <p class="milestone-date">— · — · 2025</p>
+            <p class="milestone-text">
+              Ein ganzes Jahr voller Liebe, Lachen und kleiner Wunder.
+              Du machst unser Leben jeden Tag reicher.
+            </p>
+            <div class="milestone-tags">
+              <span class="tag tag-special">🎂 1 Jahr</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="milestone" data-side="left">
+        <div class="milestone-dot">
+          <span class="milestone-icon">👣</span>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-photo-wrap">
+            <img src="images/erste-schritte.jpg" alt="Erste Schritte" onerror="this.parentElement.classList.add('photo-empty')" />
+            <div class="photo-placeholder"><span>📷</span><small>Foto hinzufügen</small></div>
+          </div>
+          <div class="milestone-body">
+            <span class="milestone-age">12–14 Monate</span>
+            <h2 class="milestone-title">Erste Schritte</h2>
+            <p class="milestone-date">— · — · 2025</p>
+            <p class="milestone-text">
+              Du stehst! Du gehst! Wackelnd, lachend, mutig.
+              Mit jedem Schritt eroberst du ein bisschen mehr von dieser Welt.
+            </p>
+            <div class="milestone-tags">
+              <span class="tag">Laufen</span>
+              <span class="tag">Meilenstein</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="milestone" data-side="right">
+        <div class="milestone-dot">
+          <span class="milestone-icon">🌈</span>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-photo-wrap">
+            <img src="images/18-monate.jpg" alt="18 Monate" onerror="this.parentElement.classList.add('photo-empty')" />
+            <div class="photo-placeholder"><span>📷</span><small>Foto hinzufügen</small></div>
+          </div>
+          <div class="milestone-body">
+            <span class="milestone-age">18 Monate</span>
+            <h2 class="milestone-title">Mini-Persönlichkeit</h2>
+            <p class="milestone-date">— · — · 2025</p>
+            <p class="milestone-text">
+              Du hast deinen ganz eigenen Kopf – und deinen ganz eigenen
+              Charme. Jeder Tag bringt uns eine neue Seite von dir.
+            </p>
+            <div class="milestone-tags">
+              <span class="tag">18 Monate</span>
+              <span class="tag">Charakter</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ───── 2. GEBURTSTAG – HIGHLIGHT ───── -->
+      <article class="milestone milestone-birthday" data-side="left">
+        <div class="milestone-dot birthday-dot">
+          <span class="milestone-icon">🎀</span>
+        </div>
+        <div class="milestone-card card-birthday card-birthday-2">
+          <div class="birthday-banner birthday-banner-2">🎀 2. Geburtstag 🎀</div>
+          <div class="milestone-photo-wrap">
+            <img src="images/geburtstag-2.jpg" alt="2. Geburtstag" onerror="this.parentElement.classList.add('photo-empty')" />
+            <div class="photo-placeholder"><span>📷</span><small>Foto hinzufügen</small></div>
+          </div>
+          <div class="milestone-body">
+            <span class="milestone-age">2 Jahre</span>
+            <h2 class="milestone-title">2 Jahre Emma!</h2>
+            <p class="milestone-date">— · — · 2026</p>
+            <p class="milestone-text">
+              Zwei Jahre voller Magie, Abenteuer und bedingungsloser Liebe.
+              Du bist unser größtes Glück. Alles Liebe zu deinem 2. Geburtstag!
+            </p>
+            <div class="milestone-tags">
+              <span class="tag tag-special">🎀 2 Jahre</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /timeline -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-hearts">♡ &nbsp; ♡ &nbsp; ♡</div>
+    <p>Mit Liebe gemacht für Emma</p>
+    <p class="footer-year">2024 – für immer</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

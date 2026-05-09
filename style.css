@@ -1,0 +1,481 @@
+/* ═══════════════════════════════════════════════
+   Emma's Timeline – Stylesheet
+   Palette: blush rose · soft gold · ivory · sage
+═══════════════════════════════════════════════ */
+
+:root {
+  --blush:       #f7d6d0;
+  --rose:        #e8a09a;
+  --rose-deep:   #c9706a;
+  --gold:        #e8c97a;
+  --gold-light:  #f5e8b8;
+  --sage:        #a8c5a0;
+  --sage-light:  #d4e8d0;
+  --ivory:       #fdf8f3;
+  --cream:       #faf3ea;
+  --text-dark:   #3a2e2a;
+  --text-mid:    #7a6560;
+  --text-light:  #b09a94;
+  --line-color:  #e8c0b8;
+  --card-bg:     #ffffff;
+  --shadow:      0 8px 32px rgba(180, 100, 90, 0.10);
+  --shadow-hover:0 16px 48px rgba(180, 100, 90, 0.18);
+  --radius:      20px;
+  --font-serif:  'Playfair Display', Georgia, serif;
+  --font-sans:   'Nunito', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ivory);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HERO ─────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #fff0ec 0%, #fdf5f0 40%, #f3ede7 100%);
+  overflow: hidden;
+  padding: 60px 24px;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(232,160,154,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 10%, rgba(232,201,122,0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* floating petals decoration */
+.hero::after {
+  content: '✿  ✾  ❀  ✿  ✾';
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  letter-spacing: 18px;
+  color: var(--rose);
+  opacity: 0.35;
+}
+
+.hero-inner {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.hero-photo-frame {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 28px;
+  border-radius: 50%;
+  border: 6px solid white;
+  box-shadow: 0 0 0 3px var(--rose), 0 20px 60px rgba(200, 100, 90, 0.2);
+  overflow: hidden;
+  background: var(--blush);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.4s ease;
+}
+
+.hero-photo-frame:hover { transform: scale(1.03); }
+
+.hero-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-placeholder {
+  font-size: 56px;
+  position: absolute;
+  opacity: 0.5;
+}
+
+.hero-photo-frame:not(.empty) .hero-placeholder { display: none; }
+
+.hero-name {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 9vw, 6rem);
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.hero-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--text-mid);
+  margin-bottom: 20px;
+  letter-spacing: 0.06em;
+}
+
+.hero-date {
+  display: inline-block;
+  background: white;
+  border: 2px solid var(--blush);
+  border-radius: 50px;
+  padding: 8px 28px;
+  font-size: 0.95rem;
+  color: var(--rose-deep);
+  letter-spacing: 0.05em;
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.4rem;
+  color: var(--rose);
+  animation: bounce 2s infinite;
+  z-index: 1;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ── TIMELINE WRAPPER ─────────────────────────── */
+
+.timeline-wrap {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 24px 40px;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, var(--line-color) 8%, var(--line-color) 92%, transparent);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+/* ── MILESTONE ────────────────────────────────── */
+
+.milestone {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 64px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.milestone.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* LEFT side: card on left, dot in center */
+.milestone[data-side="left"] {
+  flex-direction: row;
+  padding-right: calc(50% + 40px);
+}
+
+/* RIGHT side: card on right, dot in center */
+.milestone[data-side="right"] {
+  flex-direction: row-reverse;
+  padding-left: calc(50% + 40px);
+}
+
+/* ── DOT ──────────────────────────────────────── */
+
+.milestone-dot {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  transform: translate(-50%, 0);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid var(--rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 16px rgba(200, 100, 90, 0.2);
+  z-index: 2;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.milestone:hover .milestone-dot {
+  transform: translate(-50%, 0) scale(1.12);
+  box-shadow: 0 8px 24px rgba(200, 100, 90, 0.3);
+}
+
+.birthday-dot {
+  width: 62px;
+  height: 62px;
+  font-size: 28px;
+  border-color: var(--gold);
+  border-width: 4px;
+  background: linear-gradient(135deg, #fff9ee, #fff);
+  box-shadow: 0 6px 24px rgba(220, 180, 60, 0.25);
+}
+
+/* ── CARD ─────────────────────────────────────── */
+
+.milestone-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  width: 100%;
+  max-width: 440px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(240, 200, 190, 0.4);
+}
+
+.milestone-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.milestone[data-side="left"]  .milestone-card { margin-left: auto; }
+.milestone[data-side="right"] .milestone-card { margin-right: auto; }
+
+/* Birthday cards */
+.card-birthday {
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 40px rgba(220, 180, 60, 0.18);
+}
+
+.card-birthday-2 {
+  border-color: var(--rose);
+  box-shadow: 0 8px 40px rgba(200, 100, 90, 0.18);
+}
+
+.birthday-banner {
+  background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-light));
+  text-align: center;
+  padding: 10px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  color: #7a5c10;
+}
+
+.birthday-banner-2 {
+  background: linear-gradient(90deg, var(--blush), var(--rose), var(--blush));
+  color: white;
+}
+
+/* ── PHOTO ────────────────────────────────────── */
+
+.milestone-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.milestone-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.milestone-card:hover .milestone-photo-wrap img {
+  transform: scale(1.04);
+}
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  gap: 8px;
+  font-size: 2.2rem;
+}
+
+.photo-placeholder small {
+  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  letter-spacing: 0.06em;
+}
+
+.milestone-photo-wrap.photo-empty img { display: none; }
+.milestone-photo-wrap.photo-empty .photo-placeholder { display: flex; }
+
+/* ── BODY ─────────────────────────────────────── */
+
+.milestone-body {
+  padding: 20px 24px 22px;
+}
+
+.milestone-age {
+  display: inline-block;
+  background: var(--blush);
+  color: var(--rose-deep);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.milestone-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.milestone-date {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+
+.milestone-text {
+  font-size: 0.92rem;
+  color: var(--text-mid);
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+
+/* ── TAGS ─────────────────────────────────────── */
+
+.milestone-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background: var(--sage-light);
+  color: #4a6e45;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+}
+
+.tag-special {
+  background: linear-gradient(90deg, var(--gold-light), var(--blush));
+  color: var(--text-dark);
+}
+
+/* ── FOOTER ───────────────────────────────────── */
+
+.site-footer {
+  text-align: center;
+  padding: 60px 24px 80px;
+  color: var(--text-light);
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.footer-hearts {
+  font-size: 1.8rem;
+  color: var(--rose);
+  margin-bottom: 12px;
+  letter-spacing: 8px;
+}
+
+.site-footer p { margin-bottom: 6px; }
+
+.footer-year {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+}
+
+/* ── RESPONSIVE ───────────────────────────────── */
+
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 28px;
+  }
+
+  .milestone[data-side="left"],
+  .milestone[data-side="right"] {
+    flex-direction: column;
+    padding: 0 0 0 72px;
+  }
+
+  .milestone-dot {
+    left: 28px;
+    top: 12px;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+
+  .birthday-dot {
+    width: 52px;
+    height: 52px;
+  }
+
+  .milestone-card {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .milestone[data-side="left"]  .milestone-card,
+  .milestone[data-side="right"] .milestone-card {
+    margin: 0;
+  }
+
+  .hero-photo-frame {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .milestone-body { padding: 16px 18px 18px; }
+  .milestone-title { font-size: 1.15rem; }
+}
+
+/* ── PRINT ────────────────────────────────────── */
+
+@media print {
+  .hero-scroll-hint { display: none; }
+  .milestone { opacity: 1 !important; transform: none !important; }
+  .milestone-card { box-shadow: 0 0 0 1px #ddd; break-inside: avoid; }
+  .timeline-line { background: #ddd; }
+}
